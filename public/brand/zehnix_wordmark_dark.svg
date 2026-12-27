@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 140" width="570" height="140">
+  <title>Zehnix Wordmark</title>
+  <defs><linearGradient id="acc" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6D28D9"/><stop offset="1" stop-color="#A78BFA"/></linearGradient></defs>
+  <g transform="translate(20 20)">
+    <path id="l-Z" fill="#EDE7F6" d="M16.00 0.00 L92.00 0.00 L89.60 15.00 L24.40 85.00 L78.40 85.00 L76.00 100.00 L0.00 100.00 L2.40 85.00 L67.60 15.00 L13.60 15.00 Z"/>
+  <path id="l-E-0" fill="#EDE7F6" d="M114.00 0.00 L129.00 0.00 L113.00 100.00 L98.00 100.00 Z"/>
+  <path id="l-E-1" fill="#EDE7F6" d="M114.00 0.00 L184.00 0.00 L181.60 15.00 L111.60 15.00 Z"/>
+  <path id="l-E-2" fill="#EDE7F6" d="M107.20 42.50 L167.20 42.50 L164.80 57.50 L104.80 57.50 Z"/>
+  <path id="l-E-3" fill="#EDE7F6" d="M100.40 85.00 L170.40 85.00 L168.00 100.00 L98.00 100.00 Z"/>
+  <path id="l-H-0" fill="#EDE7F6" d="M208.00 0.00 L223.00 0.00 L207.00 100.00 L192.00 100.00 Z"/>
+  <path id="l-H-1" fill="#EDE7F6" d="M269.00 0.00 L284.00 0.00 L268.00 100.00 L253.00 100.00 Z"/>
+  <path id="l-H-2" fill="#EDE7F6" d="M215.20 42.50 L263.20 42.50 L260.80 57.50 L212.80 57.50 Z"/>
+  <path id="l-N-0" fill="#EDE7F6" d="M310.00 0.00 L325.00 0.00 L309.00 100.00 L294.00 100.00 Z"/>
+  <path id="l-N-1" fill="#EDE7F6" d="M373.00 0.00 L388.00 0.00 L372.00 100.00 L357.00 100.00 Z"/>
+  <path id="l-N-2" fill="#EDE7F6" d="M310.00 0.00 L328.00 0.00 L372.00 100.00 L354.00 100.00 Z"/>
+  <path id="l-I" fill="url(#acc)" d="M414.00 0.00 L429.00 0.00 L413.00 100.00 L398.00 100.00 Z"/>
+  <path id="l-X-1" fill="#EDE7F6" d="M452.00 0.00 L469.00 0.00 L514.00 100.00 L497.00 100.00 Z"/>
+  <path id="l-X-2" fill="#EDE7F6" d="M513.00 0.00 L530.00 0.00 L453.00 100.00 L436.00 100.00 Z"/>
+    
+  </g>
+</svg>

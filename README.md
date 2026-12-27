@@ -1,18 +1,31 @@
-# Zehnix Remotion Studio (Hybrid Base)
+# Zehnix Remotion Studio v2 (GitHub + Google Colab)
 
-Reusable base template for Urdu / English Remotion videos rendered in Google Colab.
+Official hybrid Remotion template synced with **Zehnix Core Brand Kit v2** (`01_zehnix_core_improved`).
+
+## What's Fixed in v2
+- Real Zehnix Z-shard SVG geometry (`src/brand.ts` + `public/brand/*.svg`), replacing the generic cyan hexagon.
+- Official brand palette: Obsidian `#0A090F`, Platinum `#EDE7F6`, Royal Violet `#7C3AED`, Lavender `#C4B5FD`.
+- Removed `backdropFilter: blur(...)` from captions/watermark (~4x faster headless Chromium renders on Colab CPU).
+- Added official animated `ZehnixLogoIdent`, `StealthBrandChrome` (`VioletShardBullet`), and standalone `BrandIdent` (5s) composition.
+- Added `unicodeBidi: "isolate"` + `dir="ltr"` wrapping for English/number tokens inside Urdu RTL captions.
+- Added `JetBrains Mono` font for section stamps and subtitles.
 
 ## Structure
-- src/index.ts — Entry point
-- src/Root.tsx — Registers Landscape (16:9) and Vertical (9:16) compositions with dynamic metadata
-- src/fonts.ts — Loads Noto Nastaliq Urdu and Inter via @remotion/google-fonts
-- src/types.ts — Shared VideoProps and VideoMeta types
-- src/components/UrduCaptions.tsx — RTL dark-glass word-by-word animated captions (Remotion JSON)
-- src/components/ZehnixWatermark.tsx — Subtle geometric brand emblem & watermark
-- src/CurrentVideo.tsx — Default showcase / active video slot (replace this file per video)
-- public/captions.json — Active Remotion Caption[] JSON (Whisper output)
+- `src/index.ts` — Remotion root entry point
+- `src/Root.tsx` — `Landscape` (16:9), `Vertical` (9:16), and `BrandIdent` (5s) compositions
+- `src/brand.ts` — Official Zehnix color tokens and exact SVG vector paths
+- `src/fonts.ts` — `Noto Nastaliq Urdu`, `Inter`, and `JetBrains Mono`
+- `src/types.ts` — Shared `VideoProps` & `VideoMeta` types
+- `src/CurrentVideo.tsx` — Active video slot (replace this file per video via Colab patch)
+- `src/BrandIdent.tsx` — Standalone 5.0s Zehnix vector logo ident
+- `src/components/ZehnixLogoIdent.tsx` — Animated pure vector Z logo
+- `src/components/ZehnixWatermark.tsx` — Fast vector corner badge + watermark + progress bar
+- `src/components/StealthBrandChrome.tsx` — Drifting micro-watermark + relocating section stamp
+- `src/components/UrduCaptions.tsx` — Fast, solid-dark Urdu RTL/LTR word-highlighted captions
+- `public/brand/` — Official Zehnix SVGs (icons, wordmarks, watermarks, lockups)
+- `public/captions.json` — Default Whisper/Remotion `Caption[]` JSON
 
-## Hybrid Workflow
-1. Push this folder once to a public GitHub repo (do NOT upload heavy videos/audio).
-2. For each new video, swap only `src/CurrentVideo.tsx` (or upload a tiny patch zip in Colab).
-3. Pass audio/video and `captions.json` straight into the Remotion Colab Form.
+## Hybrid Workflow (Zero Heavy Compute in Gemini Tasks)
+1. Push the contents of this folder once to your GitHub repo (`mitrixs333-inc/Remotion`).
+2. Generate only the lightweight motion code (`CurrentVideo.tsx` or small `src/` + `public/` patch `.zip`) in chat.
+3. Run `zehnix_colab_form_v3.py` in Google Colab to install, patch, chunk-render, and download/save to Drive.

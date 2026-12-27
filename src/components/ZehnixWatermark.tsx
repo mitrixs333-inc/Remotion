@@ -1,24 +1,30 @@
 import React from "react";
-import { useVideoConfig } from "remotion";
-import { SANS_FONT } from "../fonts";
+import { useCurrentFrame, useVideoConfig } from "remotion";
+import { ZEHNIX_COLORS, ZEHNIX_SVG_PATHS } from "../brand";
+import { MONO_FONT } from "../fonts";
 
 type Props = {
   text?: string;
   accentColor?: string;
   opacity?: number;
   showBadge?: boolean;
+  showProgressBar?: boolean;
 };
 
+// Pure vector watermark using official Zehnix geometry — NO backdropFilter blur (4x faster headless renders)
 export const ZehnixWatermark: React.FC<Props> = ({
   text = "ZEHNIX",
-  accentColor = "#00F0FF",
-  opacity = 0.08,
+  accentColor = ZEHNIX_COLORS.violetPrimary,
+  opacity = 0.045,
   showBadge = true,
+  showProgressBar = true,
 }) => {
-  const { width, height } = useVideoConfig();
+  const frame = useCurrentFrame();
+  const { width, height, durationInFrames } = useVideoConfig();
   const isVertical = height > width;
-  const emblemSize = isVertical ? Math.round(width * 0.52) : Math.round(height * 0.42);
-  const badgePad = isVertical ? 40 : 38;
+  const emblemSize = isVertical ? Math.round(width * 0.54) : Math.round(height * 0.44);
+  const badgePad = isVertical ? 40 : 34;
+  const progress = durationInFrames > 1 ? Math.min(1, Math.max(0, frame / (durationInFrames - 1))) : 0;
 
   return (
     <>
@@ -36,22 +42,13 @@ export const ZehnixWatermark: React.FC<Props> = ({
         <svg
           width={emblemSize}
           height={emblemSize}
-          viewBox="0 0 120 120"
+          viewBox="80 140 840 720"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
-          <polygon
-            points="60,8 106,34 106,86 60,112 14,86 14,34"
-            stroke="#E5E7EB"
-            strokeWidth="2.5"
-          />
-          <path
-            d="M36 38H84L40 82H84"
-            stroke={accentColor}
-            strokeWidth="6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
+          <path d={ZEHNIX_SVG_PATHS.mainFrame} fillRule="evenodd" fill="#FFFFFF" />
+          <path d={ZEHNIX_SVG_PATHS.bottomBar} fill="#FFFFFF" />
+          <path d={ZEHNIX_SVG_PATHS.violetShard} fill={accentColor} />
         </svg>
       </div>
 
@@ -64,45 +61,59 @@ export const ZehnixWatermark: React.FC<Props> = ({
             display: "flex",
             alignItems: "center",
             gap: 10,
-            padding: isVertical ? "10px 18px" : "8px 16px",
+            padding: isVertical ? "9px 16px" : "7px 14px",
             borderRadius: 999,
-            background: "rgba(10, 14, 24, 0.55)",
-            border: "1px solid rgba(255, 255, 255, 0.14)",
-            backdropFilter: "blur(10px)",
+            backgroundColor: "rgba(14, 13, 21, 0.88)",
+            border: `1px solid ${ZEHNIX_COLORS.borderSubtle}`,
             pointerEvents: "none",
           }}
         >
           <svg
-            width={20}
-            height={20}
-            viewBox="0 0 120 120"
+            width={18}
+            height={18}
+            viewBox="80 140 840 720"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
-            <polygon
-              points="60,8 106,34 106,86 60,112 14,86 14,34"
-              stroke="#E5E7EB"
-              strokeWidth="6"
-            />
-            <path
-              d="M36 38H84L40 82H84"
-              stroke={accentColor}
-              strokeWidth="12"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
+            <path d={ZEHNIX_SVG_PATHS.mainFrame} fillRule="evenodd" fill={ZEHNIX_COLORS.platinum} />
+            <path d={ZEHNIX_SVG_PATHS.bottomBar} fill={ZEHNIX_COLORS.platinum} />
+            <path d={ZEHNIX_SVG_PATHS.violetShard} fill={accentColor} />
+            <path d={ZEHNIX_SVG_PATHS.apertureSlash} fill={ZEHNIX_COLORS.lavender} />
           </svg>
           <span
             style={{
-              fontFamily: SANS_FONT,
-              fontSize: isVertical ? 22 : 18,
-              fontWeight: 700,
+              fontFamily: MONO_FONT,
+              fontSize: isVertical ? 18 : 14,
+              fontWeight: 600,
               letterSpacing: 3,
-              color: "rgba(241, 245, 249, 0.88)",
+              color: "rgba(237, 231, 246, 0.85)",
+              direction: "ltr",
             }}
           >
             {text}
           </span>
+        </div>
+      ) : null}
+
+      {showProgressBar ? (
+        <div
+          style={{
+            position: "absolute",
+            bottom: 0,
+            left: 0,
+            right: 0,
+            height: 3,
+            backgroundColor: "rgba(255,255,255,0.06)",
+            pointerEvents: "none",
+          }}
+        >
+          <div
+            style={{
+              height: "100%",
+              width: `${progress * 100}%`,
+              background: `linear-gradient(90deg, ${ZEHNIX_COLORS.violetDeep} 0%, ${accentColor} 75%, ${ZEHNIX_COLORS.lavender} 100%)`,
+            }}
+          />
         </div>
       ) : null}
     </>

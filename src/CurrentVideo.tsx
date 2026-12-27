@@ -13,16 +13,19 @@ import {
   useVideoConfig,
 } from "remotion";
 import type { Caption } from "@remotion/captions";
-import { SANS_FONT, URDU_FONT } from "./fonts";
+import { ZEHNIX_COLORS } from "./brand";
+import { MONO_FONT, SANS_FONT, URDU_FONT } from "./fonts";
 import { UrduCaptions } from "./components/UrduCaptions";
 import { ZehnixWatermark } from "./components/ZehnixWatermark";
+import { ZehnixLogoIdent } from "./components/ZehnixLogoIdent";
 import type { VideoMeta, VideoProps } from "./types";
 
 export const VIDEO_META: VideoMeta = {
   durationInSeconds: 10.5,
   fps: 30,
   defaultTitle: "Zehnix Studio",
-  defaultSubtitle: "Hybrid Remotion + Whisper Colab Pipeline",
+  defaultSubtitle: "Official Remotion + Colab Pipeline",
+  sectionTag: "ZEHNIX // STUDIO",
 };
 
 const hasArabic = (txt: string): boolean => /[\u0600-\u06FF]/.test(txt);
@@ -30,7 +33,7 @@ const hasArabic = (txt: string): boolean => /[\u0600-\u06FF]/.test(txt);
 export const CurrentVideo: React.FC<VideoProps> = ({
   title = VIDEO_META.defaultTitle ?? "Zehnix Studio",
   subtitle = VIDEO_META.defaultSubtitle ?? "",
-  accentColor = "#00F0FF",
+  accentColor = ZEHNIX_COLORS.violetPrimary,
   mediaFile = "",
   mediaType = "none",
   captionsFile = "captions.json",
@@ -38,7 +41,7 @@ export const CurrentVideo: React.FC<VideoProps> = ({
   maxWordsPerPage = 5,
   showWatermark = true,
   watermarkText = "ZEHNIX",
-  watermarkOpacity = 0.08,
+  watermarkOpacity = 0.045,
 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height, durationInFrames } = useVideoConfig();
@@ -79,7 +82,7 @@ export const CurrentVideo: React.FC<VideoProps> = ({
   const titleEnter = spring({
     frame,
     fps,
-    config: { damping: 16, stiffness: 120 },
+    config: { damping: 18, stiffness: 120 },
   });
   const fadeOut = interpolate(
     frame,
@@ -90,12 +93,11 @@ export const CurrentVideo: React.FC<VideoProps> = ({
 
   const titleIsUrdu = hasArabic(title);
   const subIsUrdu = hasArabic(subtitle);
-  const bgPulse = 0.85 + 0.15 * Math.sin((frame / fps) * 1.4);
 
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: "#060911",
+        backgroundColor: ZEHNIX_COLORS.obsidian,
         overflow: "hidden",
         opacity: fadeOut,
       }}
@@ -106,30 +108,16 @@ export const CurrentVideo: React.FC<VideoProps> = ({
           style={{ width: "100%", height: "100%", objectFit: "cover" }}
         />
       ) : (
-        <>
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              background: `radial-gradient(circle at 25% 20%, ${accentColor}26, transparent 48%), radial-gradient(circle at 80% 78%, #8B5CF626, transparent 52%), linear-gradient(155deg, #05080F 0%, #0C1322 55%, #070B14 100%)`,
-              opacity: bgPulse,
-            }}
-          />
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              backgroundImage:
-                "linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)",
-              backgroundSize: isVertical ? "64px 64px" : "72px 72px",
-            }}
-          />
-        </>
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: `radial-gradient(ellipse 52% 48% at 50% 38%, ${accentColor}20 0%, ${ZEHNIX_COLORS.obsidian} 72%)`,
+          }}
+        />
       )}
 
-      {mediaType === "audio" && mediaFile ? (
-        <Audio src={staticFile(mediaFile)} />
-      ) : null}
+      {mediaType === "audio" && mediaFile ? <Audio src={staticFile(mediaFile)} /> : null}
 
       {hasVideoBg ? (
         <div
@@ -137,7 +125,7 @@ export const CurrentVideo: React.FC<VideoProps> = ({
             position: "absolute",
             inset: 0,
             background:
-              "linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.05) 35%, rgba(0,0,0,0.58) 100%)",
+              "linear-gradient(180deg, rgba(10,9,15,0.34) 0%, rgba(10,9,15,0.06) 38%, rgba(10,9,15,0.68) 100%)",
           }}
         />
       ) : null}
@@ -146,8 +134,9 @@ export const CurrentVideo: React.FC<VideoProps> = ({
         <ZehnixWatermark
           text={watermarkText}
           accentColor={accentColor}
-          opacity={hasVideoBg ? 0.06 : watermarkOpacity}
+          opacity={hasVideoBg ? 0.035 : watermarkOpacity}
           showBadge={true}
+          showProgressBar={true}
         />
       ) : null}
 
@@ -155,37 +144,42 @@ export const CurrentVideo: React.FC<VideoProps> = ({
         <div
           style={{
             position: "absolute",
-            top: isVertical ? "22%" : "20%",
+            top: isVertical ? "18%" : "14%",
             left: isVertical ? 60 : 120,
             right: isVertical ? 60 : 120,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
             textAlign: "center",
-            transform: `translateY(${interpolate(titleEnter, [0, 1], [28, 0])}px)`,
+            transform: `translateY(${interpolate(titleEnter, [0, 1], [24, 0])}px)`,
             opacity: interpolate(titleEnter, [0, 1], [0, 1]),
           }}
         >
+          <div style={{ marginBottom: 14 }}>
+            <ZehnixLogoIdent
+              size={isVertical ? 140 : 132}
+              idPrefix="hero"
+              accentColor={accentColor}
+            />
+          </div>
           <div
             style={{
-              width: 96,
-              height: 4,
+              width: 72,
+              height: 2,
               borderRadius: 999,
-              background: accentColor,
-              boxShadow: `0 0 22px ${accentColor}`,
-              marginBottom: 28,
+              background: `linear-gradient(90deg, ${ZEHNIX_COLORS.violetDeep}, ${ZEHNIX_COLORS.lavender})`,
+              marginBottom: 22,
             }}
           />
           <div
             dir={titleIsUrdu ? "rtl" : "ltr"}
             style={{
               fontFamily: titleIsUrdu ? URDU_FONT : SANS_FONT,
-              fontSize: isVertical ? 76 : 74,
+              fontSize: isVertical ? 72 : 68,
               fontWeight: titleIsUrdu ? 400 : 700,
               lineHeight: titleIsUrdu ? 2.0 : 1.12,
-              color: "#F8FAFC",
+              color: ZEHNIX_COLORS.platinumLight,
               letterSpacing: titleIsUrdu ? 0 : -1.5,
-              textShadow: "0 12px 40px rgba(0,0,0,0.65)",
             }}
           >
             {title}
@@ -194,12 +188,13 @@ export const CurrentVideo: React.FC<VideoProps> = ({
             <div
               dir={subIsUrdu ? "rtl" : "ltr"}
               style={{
-                marginTop: titleIsUrdu ? 12 : 20,
-                fontFamily: subIsUrdu ? URDU_FONT : SANS_FONT,
-                fontSize: isVertical ? 34 : 30,
-                fontWeight: subIsUrdu ? 400 : 500,
-                lineHeight: subIsUrdu ? 2.0 : 1.35,
-                color: "rgba(226, 232, 240, 0.78)",
+                marginTop: titleIsUrdu ? 10 : 18,
+                fontFamily: subIsUrdu ? URDU_FONT : MONO_FONT,
+                fontSize: isVertical ? 30 : 22,
+                fontWeight: 400,
+                lineHeight: subIsUrdu ? 2.0 : 1.4,
+                letterSpacing: subIsUrdu ? 0 : 1.5,
+                color: ZEHNIX_COLORS.textMuted,
               }}
             >
               {subtitle}
@@ -211,7 +206,7 @@ export const CurrentVideo: React.FC<VideoProps> = ({
       {showCaptions && captions.length > 0 ? (
         <UrduCaptions
           captions={captions}
-          accentColor={accentColor}
+          accentColor={ZEHNIX_COLORS.lavender}
           maxWordsPerPage={maxWordsPerPage}
           hasVideoBackground={hasVideoBg}
         />

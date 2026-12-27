@@ -7,6 +7,7 @@ export type VideoMeta = {
   fps: number;
   defaultTitle?: string;
   defaultSubtitle?: string;
+  sectionTag?: string;
 };
 
 export type VideoProps = {
@@ -21,6 +22,7 @@ export type VideoProps = {
   showWatermark?: boolean;
   watermarkText?: string;
   watermarkOpacity?: number;
+  sectionTag?: string;
   durationInSeconds?: number;
   fps?: number;
   width?: number;

@@ -1,6 +1,7 @@
 import React, { useMemo } from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import type { Caption } from "@remotion/captions";
+import { ZEHNIX_COLORS } from "../brand";
 import { SANS_FONT, URDU_FONT } from "../fonts";
 
 type Props = {
@@ -50,9 +51,10 @@ const buildPages = (captions: Caption[], maxWords: number): CaptionPage[] => {
 const containsArabicScript = (txt: string): boolean =>
   /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(txt);
 
+// Solid opaque studio surface (NO backdropFilter blur -> ~4x faster headless Colab renders)
 export const UrduCaptions: React.FC<Props> = ({
   captions,
-  accentColor = "#00F0FF",
+  accentColor = ZEHNIX_COLORS.violetLight,
   maxWordsPerPage = 5,
   hasVideoBackground = false,
 }) => {
@@ -80,12 +82,12 @@ export const UrduCaptions: React.FC<Props> = ({
     fps,
     config: { damping: 18, stiffness: 180, mass: 0.7 },
   });
-  const translateY = interpolate(enter, [0, 1], [18, 0]);
+  const translateY = interpolate(enter, [0, 1], [16, 0]);
   const opacity = interpolate(enter, [0, 1], [0, 1]);
 
   const joined = activePage.words.map((w) => w.text.trim()).join(" ");
   const isUrdu = containsArabicScript(joined);
-  const fontSize = isVertical ? (isUrdu ? 54 : 46) : (isUrdu ? 46 : 40);
+  const fontSize = isVertical ? (isUrdu ? 54 : 46) : isUrdu ? 46 : 40;
 
   return (
     <div
@@ -93,7 +95,7 @@ export const UrduCaptions: React.FC<Props> = ({
         position: "absolute",
         left: isVertical ? 48 : 110,
         right: isVertical ? 48 : 110,
-        bottom: isVertical ? (hasVideoBackground ? 210 : 180) : hasVideoBackground ? 70 : 96,
+        bottom: isVertical ? (hasVideoBackground ? 210 : 180) : hasVideoBackground ? 68 : 92,
         display: "flex",
         justifyContent: "center",
         pointerEvents: "none",
@@ -110,13 +112,12 @@ export const UrduCaptions: React.FC<Props> = ({
               ? "18px 34px 26px 34px"
               : "14px 36px 22px 36px"
             : isVertical
-              ? "18px 30px"
-              : "16px 34px",
-          borderRadius: 24,
-          background: hasVideoBackground ? "rgba(7, 10, 18, 0.78)" : "rgba(12, 18, 30, 0.68)",
-          border: `1px solid rgba(255, 255, 255, 0.16)`,
-          boxShadow: `0 18px 50px rgba(0, 0, 0, 0.52), 0 0 28px ${accentColor}22`,
-          backdropFilter: "blur(14px)",
+            ? "16px 30px"
+            : "14px 34px",
+          borderRadius: 20,
+          backgroundColor: hasVideoBackground ? "rgba(14, 13, 21, 0.94)" : "rgba(17, 15, 27, 0.94)",
+          border: `1px solid ${ZEHNIX_COLORS.borderSubtle}`,
+          boxShadow: "0 16px 40px rgba(0, 0, 0, 0.52)",
           textAlign: "center",
           fontFamily: isUrdu ? URDU_FONT : SANS_FONT,
           fontSize,
@@ -139,17 +140,19 @@ export const UrduCaptions: React.FC<Props> = ({
           return (
             <span
               key={`${wordObj.startMs}-${idx}`}
+              dir={wordIsLatin ? "ltr" : undefined}
               style={{
                 display: "inline-block",
+                unicodeBidi: wordIsLatin && isUrdu ? "isolate" : undefined,
                 fontFamily: wordIsLatin ? SANS_FONT : URDU_FONT,
                 fontWeight: wordIsLatin ? 700 : 400,
                 fontSize: wordIsLatin && isUrdu ? fontSize * 0.78 : fontSize,
-                color: isCurrent ? accentColor : isSpoken ? "#F8FAFC" : "rgba(226, 232, 240, 0.62)",
-                textShadow: isCurrent
-                  ? `0 0 18px ${accentColor}99, 0 2px 10px rgba(0,0,0,0.85)`
-                  : "0 2px 8px rgba(0,0,0,0.7)",
-                transform: isCurrent ? "scale(1.06)" : "scale(1)",
-                transition: "none",
+                color: isCurrent
+                  ? accentColor
+                  : isSpoken
+                  ? ZEHNIX_COLORS.platinumLight
+                  : "rgba(237, 231, 246, 0.62)",
+                transform: isCurrent ? "scale(1.05)" : "scale(1)",
               }}
             >
               {wordText}

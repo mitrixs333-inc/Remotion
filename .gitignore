@@ -1,0 +1,14 @@
+node_modules/
+out/
+dist/
+build/
+.DS_Store
+*.log
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.m4a
+public/media_*
+.pkg_hash

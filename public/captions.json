@@ -1,0 +1,142 @@
+[
+  {
+    "text": "خوش",
+    "startMs": 300,
+    "endMs": 750,
+    "timestampMs": 525,
+    "confidence": 0.99
+  },
+  {
+    "text": " آمدید!",
+    "startMs": 750,
+    "endMs": 1350,
+    "timestampMs": 1050,
+    "confidence": 0.99
+  },
+  {
+    "text": " یہ",
+    "startMs": 1450,
+    "endMs": 1700,
+    "timestampMs": 1575,
+    "confidence": 0.98
+  },
+  {
+    "text": " آپ",
+    "startMs": 1700,
+    "endMs": 1950,
+    "timestampMs": 1825,
+    "confidence": 0.98
+  },
+  {
+    "text": " کا",
+    "startMs": 1950,
+    "endMs": 2200,
+    "timestampMs": 2075,
+    "confidence": 0.98
+  },
+  {
+    "text": " ہائبرڈ",
+    "startMs": 2200,
+    "endMs": 2750,
+    "timestampMs": 2475,
+    "confidence": 0.96
+  },
+  {
+    "text": " ریموشن",
+    "startMs": 2750,
+    "endMs": 3350,
+    "timestampMs": 3050,
+    "confidence": 0.96
+  },
+  {
+    "text": " اسٹوڈیو",
+    "startMs": 3350,
+    "endMs": 4050,
+    "timestampMs": 3700,
+    "confidence": 0.97
+  },
+  {
+    "text": " ہے۔",
+    "startMs": 4050,
+    "endMs": 4550,
+    "timestampMs": 4300,
+    "confidence": 0.99
+  },
+  {
+    "text": " اب",
+    "startMs": 4800,
+    "endMs": 5100,
+    "timestampMs": 4950,
+    "confidence": 0.99
+  },
+  {
+    "text": " اردو",
+    "startMs": 5100,
+    "endMs": 5650,
+    "timestampMs": 5375,
+    "confidence": 0.98
+  },
+  {
+    "text": " کیپشنز",
+    "startMs": 5650,
+    "endMs": 6350,
+    "timestampMs": 6000,
+    "confidence": 0.97
+  },
+  {
+    "text": " اور",
+    "startMs": 6350,
+    "endMs": 6650,
+    "timestampMs": 6500,
+    "confidence": 0.99
+  },
+  {
+    "text": " اینیمیشن",
+    "startMs": 6650,
+    "endMs": 7300,
+    "timestampMs": 6975,
+    "confidence": 0.97
+  },
+  {
+    "text": " سیدھے",
+    "startMs": 7300,
+    "endMs": 7850,
+    "timestampMs": 7575,
+    "confidence": 0.98
+  },
+  {
+    "text": " کولیب",
+    "startMs": 7850,
+    "endMs": 8400,
+    "timestampMs": 8125,
+    "confidence": 0.96
+  },
+  {
+    "text": " پر",
+    "startMs": 8400,
+    "endMs": 8700,
+    "timestampMs": 8550,
+    "confidence": 0.99
+  },
+  {
+    "text": " رینڈر",
+    "startMs": 8700,
+    "endMs": 9200,
+    "timestampMs": 8950,
+    "confidence": 0.97
+  },
+  {
+    "text": " ہوں",
+    "startMs": 9200,
+    "endMs": 9450,
+    "timestampMs": 9325,
+    "confidence": 0.98
+  },
+  {
+    "text": " گے۔",
+    "startMs": 9450,
+    "endMs": 9800,
+    "timestampMs": 9625,
+    "confidence": 0.99
+  }
+]
